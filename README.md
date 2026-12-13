@@ -1,292 +1,120 @@
-# 🌍 WanderWise AI — Adventure Planner Chatbot & DevOps Project
+# WanderWise AI
 
-[![Node.js](https://img.shields.io/badge/Node.js-68A063?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-D24939?logo=jenkins&logoColor=white)](https://www.jenkins.io/)
-[![AWS EC2](https://img.shields.io/badge/AWS-EC2-FF9900?logo=amazonaws&logoColor=white)](https://aws.amazon.com/ec2/)
-[![Terraform](https://img.shields.io/badge/Terraform-IaC-844FBA?logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
-[![Prometheus](https://img.shields.io/badge/Prometheus-Monitoring-E6522C?logo=prometheus&logoColor=white)](https://prometheus.io/)
-[![Grafana](https://img.shields.io/badge/Grafana-Dashboard-F46800?logo=grafana&logoColor=white)](https://grafana.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**Adventure trip planner built with Node.js and Gemini, with a Docker deployment pipeline on AWS EC2.**
 
-**WanderWise AI** is an AI-powered adventure planner chatbot that helps travelers discover destinations, explore activities, and create personalized travel itineraries.
+[Live demo](https://wanderwise-ai-chatbot.onrender.com) · [Run locally](#quick-start) · [Deployment](#deployment) · [Terraform](terraform/main.tf)
 
-This project combines an AI-powered web application with a DevOps workflow using Docker, Jenkins, AWS EC2, Terraform, Prometheus, and Grafana.
+![WanderWise trip planner](public/img/preview-home.png)
 
-## 🌐 Live Demo
+## Try a trip
 
-**Application:** [WanderWise AI on Render](https://wanderwise-ai-chatbot.onrender.com)
+> Plan a four-day trip to Manali for two people with a total budget of ₹15,000. Include one beginner-friendly hike, a rainy-day alternative and a daily cost breakdown.
 
-**Source Code:** [GitHub Repository](https://github.com/AnupPandey04/WanderWise-AI---chatbot)
+Choose a suggested trip or write your own. Add the duration, group size and budget to get a day-by-day itinerary with activity ideas, packing tips and estimated costs. Each request starts a fresh conversation, so include all constraints when revising a plan. Check prices, weather and trail conditions before travelling.
 
-## ✨ Features
+<details>
+<summary>About and contact pages</summary>
 
-- 🧭 Personalized adventure and trip planning
-- 🏞️ Destination and activity recommendations
-- 🎒 Itinerary suggestions and travel safety tips
-- 💸 Budget-conscious accommodation and transport ideas
-- 🤖 AI-generated responses using the Google Gemini API
-- ✉️ Contact form integration using EmailJS
-- 📱 Responsive interface with editable trip ideas and optional duration, traveler and budget choices
-- 🐳 Docker-based application containerization
-- 🔄 Automated CI/CD using Jenkins and GitHub Webhooks
-- ☁️ AWS EC2 deployment
-- 🏗️ Infrastructure as Code using Terraform
-- 📊 Infrastructure monitoring with Prometheus, Node Exporter, and Grafana
-
-## 🛠️ Technology Stack
-
-| Category | Technologies |
+| About | Contact |
 |---|---|
-| Frontend | HTML, CSS, JavaScript, EJS |
-| Backend | Node.js, Express.js |
-| AI Integration | Google Gemini API |
-| Email Service | EmailJS |
-| Containerization | Docker |
-| CI/CD | Jenkins, Jenkinsfile, GitHub Webhooks |
-| Cloud Infrastructure | AWS EC2 |
-| Infrastructure as Code | Terraform |
-| Monitoring | Prometheus, Node Exporter, Grafana |
-| Version Control | Git, GitHub |
-| Application Hosting | Render; AWS EC2 for the DevOps deployment |
+| ![About WanderWise](public/img/preview-about.png) | ![EmailJS contact form](public/img/preview-contact.png) |
 
-## 🏗️ DevOps Architecture
+</details>
 
-```text
-Developer
-   |
-   v
-GitHub Repository (main)
-   |
-   | GitHub Webhook
-   v
-Jenkins Pipeline
-   |
-   +--> Clone Repository
-   |
-   +--> Build Docker Image
-   |
-   +--> Stop and Remove Old Container
-   |
-   +--> Docker Cleanup
-   |
-   +--> Run Updated Container
-   |
-   v
-AWS EC2 Instance
-   |
-   v
-WanderWise AI Application
+## How it works
 
-Infrastructure Monitoring:
-Node Exporter --> Prometheus --> Grafana
+The [Express server](index.js) renders EJS pages and sends trip requests to Gemini 2.5 Flash-Lite. The browser sends a message to Express, keeping the Gemini key on the server. The contact form uses EmailJS separately.
 
-Infrastructure as Code:
-Terraform --> Existing AWS EC2 Instance
+```mermaid
+flowchart LR
+    A[Browser] -->|POST /chat| B[Express]
+    B -->|Trip request| C[Gemini]
+    C -->|Itinerary| B
+    B -->|JSON reply| A
 ```
 
-### How the DevOps workflow works
+## Quick start
 
-1. Code changes are pushed to the GitHub `main` branch.
-2. A GitHub Webhook triggers the Jenkins pipeline.
-3. Jenkins checks out the repository and builds the Docker image.
-4. The pipeline replaces the previous application container with the updated container.
-5. The application runs on the EC2 host, with port `80` mapped to container port `3000`.
-6. Node Exporter exposes host metrics for Prometheus to collect.
-7. Grafana visualizes infrastructure metrics through a Prometheus data source.
-8. Terraform tracks the existing EC2 instance through a configuration file and Terraform state.
-
-**Note:** The Render-hosted demo and the AWS EC2 DevOps deployment are separate hosting environments.
-
-## 🔄 Jenkins CI/CD Pipeline
-
-The Jenkins pipeline is defined in the `Jenkinsfile`.
-
-### Pipeline stages
-
-| Stage | Purpose |
-|---|---|
-| Clone Repository | Checks out the latest code from `main` |
-| Build Docker Image | Builds the `wanderwise` image |
-| Stop Old Container | Stops and removes the previous container if present |
-| Cleanup Docker | Removes unused Docker resources |
-| Run Docker Container | Starts the updated container and maps port `80` to `3000` |
-
-The pipeline retrieves the `GEMINI_API_KEY` from Jenkins Credentials rather than storing the API key directly in the Jenkinsfile.
-
-## ☁️ AWS Infrastructure
-
-The application is deployed on an AWS EC2 instance for the DevOps setup.
-
-- **Cloud provider:** Amazon Web Services
-- **Region:** `ap-south-1` (Mumbai)
-- **Instance type:** `t3.micro`
-- **Application container:** Docker
-- **Host application port:** `80`
-
-Terraform was used to import the existing EC2 instance into Terraform state and verify the configuration with `terraform plan`.
-
-The current Terraform configuration manages the EC2 instance resource. The referenced VPC, subnet, and security group are not independently managed by this configuration.
-
-## 🏗️ Terraform — Infrastructure as Code
-
-Terraform configuration is maintained in the `terraform/` directory.
-
-```text
-terraform/
-├── main.tf
-├── outputs.tf
-├── .gitignore
-├── .terraform.lock.hcl
-└── README.md
-```
-
-### Terraform commands
-
-Initialize the working directory:
-
-```bash
-terraform init
-```
-
-Import the existing EC2 instance when setting up a new state:
-
-```bash
-terraform import aws_instance.wanderwise i-0d386aa85c28be4b9
-```
-
-Preview proposed changes:
-
-```bash
-terraform plan
-```
-
-Apply a reviewed plan when changes are intentionally required:
-
-```bash
-terraform apply
-```
-
-View configured outputs:
-
-```bash
-terraform output
-```
-
-The configured outputs include the EC2 instance ID and public IP address.
-
-**Important:** Import the instance only when initializing a new Terraform state. Keep `terraform.tfstate`, its backups, and all credentials out of GitHub. Review plans before applying infrastructure changes.
-
-## 📊 Monitoring with Prometheus and Grafana
-
-Prometheus and Node Exporter collect infrastructure metrics, while Grafana provides dashboards for visualizing them.
-
-The monitoring setup includes host-level information such as:
-
-- CPU utilization
-- Memory usage
-- Disk usage
-- Network activity
-- System uptime
-- Swap usage
-
-Prometheus collects metrics from Node Exporter, and Grafana queries Prometheus to display the monitoring dashboard.
-
-This setup focuses on **EC2 host and infrastructure monitoring**; it does not currently represent a complete application-level observability system.
-
-## 🚀 Run the Application Locally
-
-### Prerequisites
-
-- Node.js and npm
-- A Google Gemini API key
-- Git
-
-### 1. Clone the repository
+Install Git, Node.js and npm. Create a [Gemini API key](https://aistudio.google.com/apikey) for chat requests.
 
 ```bash
 git clone https://github.com/AnupPandey04/WanderWise-AI---chatbot.git
 cd WanderWise-AI---chatbot
 ```
 
-### 2. Install dependencies
+Create a local `.env` file in the project root and replace the placeholder. Keep this file out of version control.
+
+```dotenv
+GEMINI_API_KEY=your_key_here
+```
+
+Choose one way to start the app, then open [localhost:3000](http://localhost:3000).
+
+**Node.js**
 
 ```bash
-npm install
+npm ci
+npm start
 ```
 
-### 3. Configure environment variables
-
-Create a `.env` file in the project root:
-
-```env
-GEMINI_API_KEY=your_google_gemini_api_key_here
-```
-
-Replace the placeholder with your own API key. Never commit `.env` or expose API keys publicly.
-
-### 4. Start the application
-
-```bash
-node index.js
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 🐳 Run with Docker
-
-Build the image from the project root:
+**Docker**
 
 ```bash
 docker build -t wanderwise .
+docker run --rm --env-file .env -p 3000:3000 wanderwise
 ```
 
-Run the container:
+### Verify the app
+
+| Endpoint | What to check |
+|---|---|
+| [GET /health](http://localhost:3000/health) | A JSON status confirms that Express is running. |
+| POST /chat | Send a JSON message and check the `reply` field for an itinerary. |
 
 ```bash
-docker run -d \
-  --name wanderwise-container \
-  -p 3000:3000 \
-  -e GEMINI_API_KEY=your_google_gemini_api_key_here \
-  wanderwise
+curl -X POST http://localhost:3000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Plan a two-day hiking trip near Manali."}'
 ```
 
-For production deployments, supply secrets through a secure environment or secrets-management mechanism rather than hardcoding them in commands or source files.
+A healthy server can still encounter Gemini quota or service errors. The chat endpoint currently returns these messages in the reply body with HTTP 200, so inspect the content when testing.
 
-## 📸 Screenshots
+## Deployment
 
-| Homepage | About | Contact |
-|---|---|---|
-| ![Homepage](public/img/preview-home.png) | ![About](public/img/preview-about.png) | ![Contact](public/img/preview-contact.png) |
+The public demo runs on Render. The AWS setup demonstrates automated container deployment and host monitoring on a separate EC2 instance in Mumbai.
 
-## 💬 Chatbot Persona
+```mermaid
+flowchart TD
+    G[Push to main] -->|GitHub webhook| J[Jenkins]
+    J --> B[Build Docker image]
+    B --> R[Replace container on EC2]
+    T[Terraform] -->|Manages instance| E[EC2 host]
+    E -->|Runs| R
+    E --> N[Node Exporter]
+    P[Prometheus] -->|Scrapes metrics| N
+    D[Grafana] -->|Queries| P
+```
 
-> “I'm WanderWise — your intelligent adventure planner. I help you discover destinations, craft personalized itineraries, and make your trips memorable and safe.”
+### Jenkins pipeline
 
-## 🧑‍💻 Author
+The [Jenkinsfile](Jenkinsfile) checks out `main`, builds the [Docker image](Dockerfile), stops and removes the previous container, cleans up unused Docker resources and starts the replacement. Jenkins supplies `GEMINI_API_KEY` from its credentials store and maps host port `80` to container port `3000`.
 
-**Anup Pandey**
+The replacement strategy can briefly interrupt traffic. The pipeline currently has no automated test or rollback stage.
 
-B.Tech Computer Science and Engineering
+### Infrastructure and monitoring
 
-- [LinkedIn](https://www.linkedin.com/in/anup-pandey-/)
-- [GitHub](https://github.com/AnupPandey04)
-- [Live Application](https://wanderwise-ai-chatbot.onrender.com)
+The [Terraform configuration](terraform/main.tf) manages an existing EC2 instance imported into state. It references the existing network and security group. To review the configuration locally, run the following from the repository root.
 
-## 🙏 Acknowledgements
+```bash
+cd terraform
+terraform init
+terraform validate
+```
 
-- [Google Gemini API](https://ai.google.dev/gemini-api)
-- [Node.js](https://nodejs.org/)
-- [Express.js](https://expressjs.com/)
-- [EmailJS](https://www.emailjs.com/)
-- [Docker](https://www.docker.com/)
-- [Jenkins](https://www.jenkins.io/)
-- [Amazon Web Services](https://aws.amazon.com/)
-- [Terraform](https://developer.hashicorp.com/terraform)
-- [Prometheus](https://prometheus.io/)
-- [Grafana](https://grafana.com/)
-- [Render](https://render.com/)
+For an existing deployment, import the instance only if it is absent from the selected state. Use your own instance ID and review `terraform plan` before applying changes. Keep credentials and state files private.
 
-## 🪪 License
+Prometheus collects CPU, memory, disk, network and uptime metrics from Node Exporter. Grafana displays these host metrics. Chat latency and Gemini success rates require separate application instrumentation.
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+---
+
+Built by **Anup Pandey** · [GitHub](https://github.com/AnupPandey04) · [LinkedIn](https://www.linkedin.com/in/anup-pandey-/) · [MIT License](LICENSE)
