@@ -4,6 +4,26 @@
 
 [Live demo](https://wanderwise-ai-chatbot.onrender.com) · [Run locally](#quick-start) · [Deployment](#deployment) · [Terraform](terraform/main.tf)
 
+## Tech stack
+
+**Cloud & DevOps**
+
+![AWS, Docker, Jenkins and Terraform](https://skillicons.dev/icons?i=aws,docker,jenkins,terraform)
+
+**Frontend & backend**
+
+![HTML, CSS, JavaScript, Node.js and Express](https://skillicons.dev/icons?i=html,css,js,nodejs,express)
+
+**Monitoring & version control**
+
+![Prometheus, Grafana, Git and GitHub](https://skillicons.dev/icons?i=prometheus,grafana,git,github)
+
+**AI integration**
+
+![Google Gemini](https://img.shields.io/badge/Google_Gemini-5846BA?style=for-the-badge&logo=googlegemini&logoColor=white)
+
+## Planner preview
+
 ![WanderWise trip planner](public/img/preview-home.png)
 
 ## Try a trip
