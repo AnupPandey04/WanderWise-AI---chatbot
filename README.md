@@ -1,26 +1,35 @@
-# WanderWise AI
+<h1 align="center">WanderWise AI</h1>
 
-**Adventure trip planner built with Node.js and Gemini, with a Docker deployment pipeline on AWS EC2.**
+<p align="center">Adventure trip planner built with Node.js and Gemini, with a Docker deployment pipeline on AWS EC2.</p>
 
-[Live demo](https://wanderwise-ai-chatbot.onrender.com) · [Run locally](#quick-start) · [Deployment](#deployment) · [Terraform](terraform/main.tf)
+<p align="center">
+  <a href="https://wanderwise-ai-chatbot.onrender.com"><img alt="Open live demo" src="https://img.shields.io/badge/Open_live_demo-087F68?style=for-the-badge"></a>
+</p>
 
-## Tech stack
+<p align="center">
+  <a href="#quick-start">Run locally</a> · <a href="#deployment">Deployment</a> · <a href="terraform/main.tf">Terraform</a>
+</p>
 
-**Cloud & DevOps**
+<h2 align="center">Tech stack</h2>
 
-![AWS, Docker, Jenkins and Terraform](https://skillicons.dev/icons?i=aws,docker,jenkins,terraform)
-
-**Frontend & backend**
-
-![HTML, CSS, JavaScript, Node.js and Express](https://skillicons.dev/icons?i=html,css,js,nodejs,express)
-
-**Monitoring & version control**
-
-![Prometheus, Grafana, Git and GitHub](https://skillicons.dev/icons?i=prometheus,grafana,git,github)
-
-**AI integration**
-
-![Google Gemini](https://img.shields.io/badge/Google_Gemini-5846BA?style=for-the-badge&logo=googlegemini&logoColor=white)
+<p align="center">
+  <img alt="AWS" src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&amp;logo=amazonwebservices&amp;logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white">
+  <img alt="Jenkins" src="https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&amp;logo=jenkins&amp;logoColor=white">
+  <img alt="Terraform" src="https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&amp;logo=terraform&amp;logoColor=white">
+  <br>
+  <img alt="Prometheus" src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&amp;logo=prometheus&amp;logoColor=white">
+  <img alt="Grafana" src="https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&amp;logo=grafana&amp;logoColor=white">
+  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&amp;logo=git&amp;logoColor=white">
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white">
+  <br>
+  <img alt="HTML" src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white">
+  <img alt="CSS" src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-39753D?style=for-the-badge&amp;logo=nodejs&amp;logoColor=white">
+  <img alt="Express" src="https://img.shields.io/badge/Express-303030?style=for-the-badge&amp;logo=express&amp;logoColor=white">
+  <img alt="Google Gemini" src="https://img.shields.io/badge/Google_Gemini-5846BA?style=for-the-badge&amp;logo=googlegemini&amp;logoColor=white">
+</p>
 
 ## Planner preview
 
