@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= page === 'Home' ? 'WanderWise AI – Adventure Planner' : page + ' | WanderWise AI' %></title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/<%= page === 'Home' ? 'planner' : 'pages' %>.css">
+  <meta property="og:title" content="WanderWise – Your AI Adventure Planner">
+  <meta property="og:description" content="Plan your next adventure with AI-powered recommendations. Built by Anup Pandey.">
+  <meta property="og:image" content="https://wanderwise-ai-chatbot.onrender.com/img/preview-home.png">
+  <meta property="og:url" content="https://wanderwise-ai-chatbot.onrender.com">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="/img/logo.svg" width="44" height="37" alt="">
+      WanderWise
+    </a>
+    <nav aria-label="Main">
+      <% for (const [name, url] of [['Home', '/'], ['About', '/about'], ['Contact', '/contact']]) { %>
+        <a href="<%= url %>" <%= page === name ? 'aria-current=page' : '' %>><%= name %></a>
+      <% } %>
+    </nav>
+    <a class="new-trip" href="/">
+      <svg aria-hidden="true"><use href="/img/icons.svg#plus"/></svg>
+      New trip
+    </a>
+  </header>

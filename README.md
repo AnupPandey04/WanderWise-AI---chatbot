@@ -27,7 +27,7 @@ This project combines an AI-powered web application with a DevOps workflow using
 - 💸 Budget-conscious accommodation and transport ideas
 - 🤖 AI-generated responses using the Google Gemini API
 - ✉️ Contact form integration using EmailJS
-- 📱 Responsive interface built with Bootstrap, CSS, JavaScript, and EJS
+- 📱 Responsive interface with editable trip ideas and optional duration, traveler and budget choices
 - 🐳 Docker-based application containerization
 - 🔄 Automated CI/CD using Jenkins and GitHub Webhooks
 - ☁️ AWS EC2 deployment
@@ -38,10 +38,10 @@ This project combines an AI-powered web application with a DevOps workflow using
 
 | Category | Technologies |
 |---|---|
-| Frontend | HTML, CSS, JavaScript, Bootstrap, EJS |
+| Frontend | HTML, CSS, JavaScript, EJS |
 | Backend | Node.js, Express.js |
 | AI Integration | Google Gemini API |
-| Email Service | EmailJS, SweetAlert2 |
+| Email Service | EmailJS |
 | Containerization | Docker |
 | CI/CD | Jenkins, Jenkinsfile, GitHub Webhooks |
 | Cloud Infrastructure | AWS EC2 |
@@ -255,8 +255,6 @@ For production deployments, supply secrets through a secure environment or secre
 
 ## 📸 Screenshots
 
-Add or retain your application screenshots in the `public/img/` directory.
-
 | Homepage | About | Contact |
 |---|---|---|
 | ![Homepage](public/img/preview-home.png) | ![About](public/img/preview-about.png) | ![Contact](public/img/preview-contact.png) |
@@ -280,7 +278,6 @@ B.Tech Computer Science and Engineering
 - [Google Gemini API](https://ai.google.dev/gemini-api)
 - [Node.js](https://nodejs.org/)
 - [Express.js](https://expressjs.com/)
-- [Bootstrap](https://getbootstrap.com/)
 - [EmailJS](https://www.emailjs.com/)
 - [Docker](https://www.docker.com/)
 - [Jenkins](https://www.jenkins.io/)

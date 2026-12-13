@@ -1,60 +1,30 @@
-//form submittion handler
-document.getElementById('contact-form').addEventListener('submit', function (event) {
-    event.preventDefault(); // Prevent default form submission
-    const isNotEmpty=checkInput();
-    if(!isNotEmpty){
-        Swal.fire({
-            title: "Oops!",
-            text: "Please fill all the fields.",
-            icon: "warning"
-        });
-        return;
+const form = document.querySelector('#contact-form');
+const submit = form.querySelector('button');
+const statusText = document.querySelector('#status');
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+
+  // Native form validation handles missing fields and invalid email addresses.
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.value = '';
+      field.reportValidity();
+      return;
     }
-    else{
-      emailjs.sendForm('service_df8v0sz', 'template_78dgqtp', this)
-      .then((response)=> {
-          if(response.status===200){
-            Swal.fire({
-              title: "Success!",
-              text: "Message sent successfully!",
-              icon: "success"
-            });
-        document.getElementById('contact-form').reset(); // Clear form fields
-      }
-    })
-    .catch((error) => {
-        console.error("EmailJS error:", error);
-        Swal.fire({
-          title: "Oops!",
-          text: "Failed to send the message. Please try again.",
-          icon: "error"
-        });
-      });
-    }
-  });
-
-
-function checkInput(){
-  const items=document.querySelectorAll(".item");
-  let allValid=true;
-
-  for(const item of items){
-      if(item.value===""){
-        item.classList.add("error");
-        item.parentElement.classList.add("error");
-        allValid=false;
-      }
-      
-      item.addEventListener("keyup",()=>{
-        if(item.value!==""){
-          item.classList.remove("error");
-          item.parentElement.classList.remove("error");
-        }
-        else{
-          item.classList.add("error");
-          item.parentElement.classList.add("error");
-        }
-    });
   }
-  return allValid;
-}
+
+  submit.disabled = true;
+  statusText.textContent = 'Sending your message…';
+  try {
+    emailjs.init('LXwiKjMV9cMNzEcYz');
+    await emailjs.sendForm('service_df8v0sz', 'template_78dgqtp', form);
+    statusText.textContent = 'Thanks! Your message has been sent.';
+    form.reset();
+  } catch {
+    statusText.textContent = 'Your message could not be sent. Please try again.';
+  } finally {
+    submit.disabled = false;
+  }
+});
